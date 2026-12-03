@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "id": "fixture-two-boxes",
+  "title": "fixture two boxes",
+  "kind": "cad",
+  "units": "mm",
+  "glb": "model.glb",
+  "fingerprint": "1c979ee6cbab01b28f289c91cdf85411367eb0893f3c94007745ae2ce616eea1",
+  "exporter_version": 1,
+  "bbox": {
+    "min": [
+      0,
+      0,
+      0
+    ],
+    "max": [
+      40,
+      30,
+      15
+    ]
+  },
+  "parts": [
+    {
+      "id": "Base",
+      "label": "Base",
+      "bbox": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          40,
+          30,
+          10
+        ]
+      },
+      "triangles": 12,
+      "has_edges": true
+    },
+    {
+      "id": "Lid",
+      "label": "Lid",
+      "bbox": {
+        "min": [
+          0,
+          0,
+          10
+        ],
+        "max": [
+          40,
+          30,
+          15
+        ]
+      },
+      "triangles": 12,
+      "has_edges": true
+    }
+  ],
+  "assembly": {
+    "schema_version": 1,
+    "explode": {
+      "Lid": {
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "distance": 25
+      }
+    },
+    "steps": [
+      {
+        "title": "Place the base",
+        "note": "The base rises into place from below.",
+        "parts": [
+          "Base"
+        ],
+        "approach": {
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 20
+        }
+      },
+      {
+        "title": "Put the lid on",
+        "parts": [
+          "Lid"
+        ],
+        "approach": {
+          "direction": [
+            0,
+            0,
+            1
+          ],
+          "distance": 30
+        }
+      }
+    ],
+    "states": [
+      {
+        "id": "open",
+        "label": "Lid open",
+        "poses": {
+          "Lid": {
+            "translate": [
+              0,
+              40,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "warnings": []
+}

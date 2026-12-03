@@ -1,0 +1,19 @@
+/* Layout only: keep text from the model (long part labels) inside the 300 px panel. */
+
+/* A button whose text names a part: shrinks to the panel and ends the text with an ellipsis. */
+.pv-authoring-fit {
+  max-width: 100%;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.pv-authoring-fit .pv-button-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* A part label in a row next to controls: wraps at any point rather than widening the row. */
+.pv-authoring-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

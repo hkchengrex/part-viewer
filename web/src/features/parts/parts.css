@@ -1,0 +1,7 @@
+/* Layout only: with many parts the list scrolls inside the panel, under its filter. */
+.pv-parts-scroll {
+  max-height: 420px;
+  margin-top: var(--pv-space-2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "placements": {
+    "cube": {
+      "translate": [
+        30,
+        0,
+        5
+      ]
+    }
+  },
+  "steps": [
+    {
+      "title": "Put the cube on",
+      "parts": [
+        "cube"
+      ],
+      "approach": {
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "distance": 20
+      }
+    }
+  ]
+}

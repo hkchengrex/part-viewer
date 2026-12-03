@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://part-viewer.local/schema/model.schema.json",
+  "title": "Part viewer model",
+  "description": "model.json: the description of one viewable model. Geometry is in model.glb beside it. Millimetres, Z up. No absolute paths anywhere.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "kind",
+    "units",
+    "glb",
+    "fingerprint",
+    "exporter_version",
+    "bbox",
+    "parts",
+    "assembly",
+    "warnings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": {
+      "description": "<slug of title>-<hash8>, or fixture-<name> for fixtures.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 200
+    },
+    "title": { "type": "string" },
+    "kind": { "enum": ["cad", "mesh"] },
+    "units": { "const": "mm" },
+    "glb": { "const": "model.glb" },
+    "fingerprint": {
+      "description": "SHA-256 hex, lower case.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "exporter_version": { "type": "integer", "minimum": 0 },
+    "bbox": { "$ref": "#/$defs/bbox" },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/part" }
+    },
+    "assembly": {
+      "description": "null in everything written by the exporter or sent to the server; filled with the validated assembly when served.",
+      "oneOf": [{ "type": "null" }, { "$ref": "assembly.schema.json" }]
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "bbox": {
+      "type": "object",
+      "required": ["min", "max"],
+      "additionalProperties": false,
+      "properties": {
+        "min": { "$ref": "#/$defs/vec3" },
+        "max": { "$ref": "#/$defs/vec3" }
+      }
+    },
+    "part": {
+      "type": "object",
+      "required": ["id", "label", "bbox", "triangles", "has_edges"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string" },
+        "bbox": { "$ref": "#/$defs/bbox" },
+        "triangles": { "type": "integer", "minimum": 1 },
+        "has_edges": { "type": "boolean" }
+      }
+    }
+  }
+}

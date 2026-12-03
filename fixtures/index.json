@@ -1,0 +1,16 @@
+[
+  {
+    "id": "fixture-two-boxes",
+    "title": "fixture two boxes",
+    "kind": "cad",
+    "origin": "fixture",
+    "opened_at": null
+  },
+  {
+    "id": "fixture-extras",
+    "title": "fixture extras",
+    "kind": "cad",
+    "origin": "fixture",
+    "opened_at": null
+  }
+]

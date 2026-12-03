@@ -1,0 +1,9 @@
+node_modules/
+data/
+overrides/
+test-results/
+playwright-report/
+.worktrees/
+web/dist/
+*.log
+__pycache__/

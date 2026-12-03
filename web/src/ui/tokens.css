@@ -1,0 +1,92 @@
+/*
+ * Design tokens (contracts section 10). One light neutral theme. Features use these variables and the
+ * primitives in this folder; they never define colours, fonts or control styles of their own.
+ */
+:root {
+  /* Spacing, a 4 px scale */
+  --pv-space-1: 4px;
+  --pv-space-2: 8px;
+  --pv-space-3: 12px;
+  --pv-space-4: 16px;
+  --pv-space-5: 20px;
+  --pv-space-6: 24px;
+  --pv-space-8: 32px;
+
+  /* Type */
+  --pv-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --pv-font-mono: ui-monospace, 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace;
+  --pv-font-size-xs: 11px;
+  --pv-font-size-sm: 12px;
+  --pv-font-size-md: 13px;
+  --pv-font-size-lg: 15px;
+  --pv-font-size-xl: 18px;
+  --pv-font-weight-normal: 400;
+  --pv-font-weight-medium: 500;
+  --pv-font-weight-bold: 600;
+  --pv-line-height: 1.4;
+
+  /* Neutral colours */
+  --pv-color-bg: #f3f4f6;
+  --pv-color-surface: #ffffff;
+  --pv-color-surface-raised: #ffffff;
+  --pv-color-surface-sunken: #eef0f3;
+  --pv-color-hover: #eceef2;
+  --pv-color-active: #e2e5ea;
+  --pv-color-border: #d5d9df;
+  --pv-color-border-strong: #b9bfc8;
+  --pv-color-text: #1d2128;
+  --pv-color-text-muted: #5a6270;
+  --pv-color-text-subtle: #7b8390;
+  --pv-color-text-inverse: #ffffff;
+  /* Background of the 3D view */
+  --pv-color-viewport: #eceef1;
+
+  /* Accent and status colours */
+  --pv-color-accent: #2563eb;
+  --pv-color-accent-hover: #1d4fd8;
+  --pv-color-accent-weak: #e7eefc;
+  --pv-color-accent-text: #1e4fbf;
+  --pv-color-info: #2563eb;
+  --pv-color-info-weak: #eaf1fd;
+  --pv-color-warning: #a35b00;
+  --pv-color-warning-weak: #fdf3e2;
+  --pv-color-warning-border: #f0cf98;
+  --pv-color-error: #c0262d;
+  --pv-color-error-weak: #fdecec;
+  --pv-color-error-border: #f1b5b7;
+  --pv-color-success: #1d7f3e;
+  --pv-color-focus: #2563eb;
+  --pv-color-backdrop: rgba(24, 28, 35, 0.38);
+  /* Text labels drawn over the 3D view */
+  --pv-color-label-bg: rgba(255, 255, 255, 0.92);
+  --pv-color-label-text: #1d2128;
+  --pv-color-label-border: rgba(29, 33, 40, 0.18);
+
+  /* Radii */
+  --pv-radius-sm: 4px;
+  --pv-radius-md: 6px;
+  --pv-radius-lg: 10px;
+  --pv-radius-full: 999px;
+
+  /* Shadows */
+  --pv-shadow-sm: 0 1px 2px rgba(16, 20, 26, 0.08);
+  --pv-shadow-md: 0 4px 12px rgba(16, 20, 26, 0.12), 0 1px 3px rgba(16, 20, 26, 0.08);
+  --pv-shadow-lg: 0 12px 32px rgba(16, 20, 26, 0.18), 0 2px 6px rgba(16, 20, 26, 0.1);
+
+  /* Sizes */
+  --pv-control-height: 32px;
+  --pv-control-height-sm: 26px;
+  --pv-icon-size: 18px;
+  --pv-toolbar-height: 48px;
+  --pv-panel-width: 300px;
+  --pv-focus-ring: 0 0 0 2px var(--pv-color-surface), 0 0 0 4px var(--pv-color-focus);
+
+  /* Stacking */
+  --pv-z-overlay: 10;
+  --pv-z-menu: 1000;
+  --pv-z-dialog: 1100;
+  --pv-z-tooltip: 1200;
+
+  /* Motion */
+  --pv-transition-fast: 90ms ease-out;
+}

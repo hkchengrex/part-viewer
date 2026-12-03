@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schema/assembly.schema.json",
+  "schema_version": 1,
+  "description": "Sample: a small vise holding a 20 mm cube. Made to show the viewer, not to be printed.",
+  "reference_parts": ["Workpiece"],
+  "steps": [
+    {
+      "title": "Start with the base",
+      "parts": ["Base"]
+    },
+    {
+      "title": "Press a pad onto the fixed jaw",
+      "note": "Its two pegs go into the holes in the jaw face.",
+      "parts": ["FixedPad"],
+      "approach": { "direction": [1, 0, 0], "distance": 14 }
+    },
+    {
+      "title": "Drop the sliding jaw into the slot",
+      "note": "The key under the jaw runs in the slot of the bed.",
+      "parts": ["Jaw"],
+      "approach": { "direction": [0, 0, 1], "distance": 45 }
+    },
+    {
+      "title": "Press the other pad onto the sliding jaw",
+      "parts": ["JawPad"],
+      "approach": { "direction": [-1, 0, 0], "distance": 14 }
+    },
+    {
+      "title": "Run the screw through the end block",
+      "note": "Its tip seats in the back of the sliding jaw.",
+      "parts": ["Screw"],
+      "approach": {
+        "direction": [1, 0, 0],
+        "distance": 70,
+        "rotate": { "axis": [1, 0, 0], "origin": [0, 0, 26], "angle_deg": 180 }
+      }
+    },
+    {
+      "title": "Slide the handle through the screw head",
+      "parts": ["Handle"],
+      "approach": { "direction": [0, -1, 0], "distance": 50 }
+    },
+    {
+      "title": "Press the cap onto the handle",
+      "note": "It keeps the handle from sliding out.",
+      "parts": ["Cap"],
+      "approach": { "direction": [0, 1, 0], "distance": 20 }
+    },
+    {
+      "title": "Clamp a workpiece",
+      "note": "The 20 mm cube is here for scale.",
+      "parts": ["Workpiece"],
+      "approach": { "direction": [0, 0, 1], "distance": 40 }
+    }
+  ],
+  "explode": {
+    "Base": { "direction": [0, 0, 1], "distance": 0 },
+    "FixedPad": { "direction": [1, 0, 0], "distance": 10 },
+    "Jaw": { "direction": [0, 0, 1], "distance": 40 },
+    "JawPad": { "direction": [-10, 0, 40], "distance": 41.2 },
+    "Screw": { "direction": [1, 0, 0], "distance": 55 },
+    "Handle": { "direction": [55, -30, 0], "distance": 62.6 },
+    "Cap": { "direction": [55, 14, 0], "distance": 56.8 },
+    "Workpiece": { "direction": [0, -1, 0], "distance": 35 }
+  },
+  "states": [
+    {
+      "id": "open",
+      "label": "Jaws open",
+      "poses": {
+        "Jaw": { "translate": [20, 0, 0] },
+        "JawPad": { "translate": [20, 0, 0] },
+        "Screw": { "rotate": { "axis": [1, 0, 0], "origin": [0, 0, 26], "angle_deg": 90 }, "translate": [20, 0, 0] },
+        "Handle": { "rotate": { "axis": [1, 0, 0], "origin": [0, 0, 26], "angle_deg": 90 }, "translate": [20, 0, 0] },
+        "Cap": { "rotate": { "axis": [1, 0, 0], "origin": [0, 0, 26], "angle_deg": 90 }, "translate": [20, 0, 0] }
+      }
+    }
+  ]
+}

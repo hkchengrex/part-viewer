@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema/assembly.schema.json",
+  "schema_version": 1,
+  "description": "Sample: a box, a drop-in lid and a knob pressed into the lid.",
+  "steps": [
+    {
+      "title": "Start with the box",
+      "parts": ["Box"]
+    },
+    {
+      "title": "Put the lid on",
+      "note": "The lip drops inside the rim.",
+      "parts": ["Lid"],
+      "approach": { "direction": [0, 0, 1], "distance": 25 }
+    },
+    {
+      "title": "Press the knob into the lid",
+      "note": "The stem goes into the hole from above.",
+      "parts": ["Knob"],
+      "approach": { "direction": [0, 0, 1], "distance": 15 }
+    }
+  ],
+  "explode": {
+    "Lid": { "direction": [0, 0, 1], "distance": 25 },
+    "Knob": { "direction": [0, 0, 1], "distance": 45 }
+  },
+  "states": [
+    {
+      "id": "lid-off",
+      "label": "Lid beside the box",
+      "poses": {
+        "Lid": { "translate": [0, 55, -21] },
+        "Knob": { "translate": [0, 55, -21] }
+      }
+    }
+  ]
+}

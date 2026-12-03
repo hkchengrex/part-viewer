@@ -1,0 +1,59 @@
+/* Layout of the assembly bottom bar and panel. Colours, fonts and controls come from the UI kit. */
+
+.pv-assembly-bar {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: var(--pv-space-4);
+}
+
+.pv-assembly-bar-state {
+  flex: none;
+}
+
+.pv-assembly-bar-explode {
+  flex: none;
+  width: 150px;
+}
+
+.pv-assembly-bar-steps {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: var(--pv-space-3);
+}
+
+.pv-assembly-bar-buttons {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--pv-space-1);
+}
+
+.pv-assembly-bar-scrubber {
+  flex: none;
+  width: 140px;
+}
+
+.pv-assembly-bar-info {
+  display: flex;
+  flex: 1;
+  min-width: 80px;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pv-assembly-bar-title,
+.pv-assembly-bar-note {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pv-assembly-warnings {
+  margin: 0;
+  padding-left: var(--pv-space-4);
+}

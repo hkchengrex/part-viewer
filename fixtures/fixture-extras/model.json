@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "fixture-extras",
+  "title": "fixture extras",
+  "kind": "cad",
+  "units": "mm",
+  "glb": "model.glb",
+  "fingerprint": "99b66c2e72a3059dacc68944e019d07b87904d924251ffe81ed89d9d081b0aec",
+  "exporter_version": 1,
+  "bbox": {
+    "min": [
+      0,
+      0,
+      0
+    ],
+    "max": [
+      65,
+      50,
+      10
+    ]
+  },
+  "parts": [
+    {
+      "id": "Body",
+      "label": "Body",
+      "bbox": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          30,
+          30,
+          10
+        ]
+      },
+      "triangles": 12,
+      "has_edges": true
+    },
+    {
+      "id": "Peg",
+      "label": "Peg",
+      "bbox": {
+        "min": [
+          0,
+          40,
+          0
+        ],
+        "max": [
+          10,
+          50,
+          10
+        ]
+      },
+      "triangles": 12,
+      "has_edges": true
+    },
+    {
+      "id": "Pad",
+      "label": "Pad",
+      "bbox": {
+        "min": [
+          45,
+          0,
+          0
+        ],
+        "max": [
+          65,
+          20,
+          2
+        ]
+      },
+      "triangles": 12,
+      "has_edges": true
+    },
+    {
+      "id": "Coupon",
+      "label": "Coupon",
+      "bbox": {
+        "min": [
+          45,
+          30,
+          0
+        ],
+        "max": [
+          65,
+          50,
+          2
+        ]
+      },
+      "triangles": 12,
+      "has_edges": true
+    }
+  ],
+  "assembly": {
+    "schema_version": 1,
+    "reference_parts": [
+      "Pad"
+    ],
+    "hidden_parts": [
+      "Coupon"
+    ],
+    "placements": {
+      "Peg": {
+        "translate": [
+          30,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "warnings": []
+}

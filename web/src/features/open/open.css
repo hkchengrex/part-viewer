@@ -1,0 +1,69 @@
+/* Layout of the opening-files feature. Colours, spacing and type come from the kit's tokens only. */
+
+.pv-open-drop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--pv-z-dialog);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--pv-space-8);
+  background: var(--pv-color-backdrop);
+  pointer-events: none;
+}
+
+.pv-open-drop-card {
+  display: flex;
+  width: min(560px, 100%);
+  min-height: 240px;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--pv-color-accent);
+  border-radius: var(--pv-radius-lg);
+  background: var(--pv-color-surface);
+  box-shadow: var(--pv-shadow-lg);
+}
+
+.pv-open-notice {
+  position: fixed;
+  right: var(--pv-space-4);
+  bottom: var(--pv-space-4);
+  z-index: var(--pv-z-overlay);
+  width: min(420px, calc(100vw - 32px));
+  box-shadow: var(--pv-shadow-md);
+}
+
+.pv-open-list {
+  display: flex;
+  margin: 0;
+  padding: 0 0 0 var(--pv-space-5);
+  flex-direction: column;
+  gap: var(--pv-space-1);
+}
+
+.pv-open-counts {
+  display: grid;
+  margin: 0;
+  grid-template-columns: max-content max-content;
+  column-gap: var(--pv-space-4);
+  row-gap: var(--pv-space-1);
+}
+
+.pv-open-counts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.pv-open-readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--pv-space-3);
+  padding: var(--pv-space-2) var(--pv-space-3);
+  border-radius: var(--pv-radius-md);
+  background: var(--pv-color-surface-sunken);
+}
+
+.pv-open-picker {
+  display: none;
+}

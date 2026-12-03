@@ -1,0 +1,211 @@
+/* Layout of the app shell (kit, final). Full-window viewport, top toolbar, 300 px left panel when a
+   model is open, bottom bar when a feature provides one. Designed for 1280 x 720 and larger. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: var(--pv-color-bg);
+  color: var(--pv-color-text);
+  font-family: var(--pv-font-family);
+  font-size: var(--pv-font-size-md);
+  line-height: var(--pv-line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+.pv-app {
+  display: flex;
+  height: 100vh;
+  min-height: 0;
+  flex-direction: column;
+  /* Nothing inside may make the page itself scrollable (a focused field would scroll it). */
+  overflow: clip;
+}
+
+/* --- Toolbar ------------------------------------------------------------------------------ */
+
+.pv-toolbar {
+  display: flex;
+  height: var(--pv-toolbar-height);
+  flex: none;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 var(--pv-space-2);
+  border-bottom: 1px solid var(--pv-color-border);
+  background: var(--pv-color-surface);
+  box-shadow: var(--pv-shadow-sm);
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.pv-brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--pv-space-2);
+  padding: 0 var(--pv-space-3) 0 var(--pv-space-2);
+  color: var(--pv-color-text);
+  font-weight: var(--pv-font-weight-bold);
+  font-size: var(--pv-font-size-md);
+  user-select: none;
+}
+.pv-brand svg {
+  color: var(--pv-color-accent);
+}
+
+.pv-toolbar-slot {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  padding: 0 var(--pv-space-2);
+}
+.pv-toolbar-slot:empty {
+  display: none;
+}
+/* A thin separator between non-empty groups (also after the brand). */
+.pv-toolbar-slot:not(:empty)::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 22px;
+  margin-top: -11px;
+  background: var(--pv-color-border);
+}
+.pv-toolbar-slot--end {
+  margin-left: auto;
+}
+.pv-toolbar-slot--end::before {
+  display: none;
+}
+
+.pv-feature-error {
+  display: inline-flex;
+  width: var(--pv-control-height);
+  height: var(--pv-control-height);
+  align-items: center;
+  justify-content: center;
+  color: var(--pv-color-error);
+}
+.pv-feature-error-block {
+  padding: var(--pv-space-2) var(--pv-space-3);
+}
+
+/* --- Body: panel and stage ---------------------------------------------------------------- */
+
+.pv-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.pv-panel {
+  /* Positioned, so absolutely placed children (hidden labels) scroll with the panel
+     instead of extending the page. */
+  position: relative;
+  display: flex;
+  width: var(--pv-panel-width);
+  flex: none;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-right: 1px solid var(--pv-color-border);
+  background: var(--pv-color-surface);
+  overscroll-behavior: contain;
+}
+.pv-panel-slot {
+  display: flex;
+  flex-direction: column;
+}
+.pv-panel-slot:empty {
+  display: none;
+}
+
+.pv-stage {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.pv-viewport-area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--pv-color-viewport);
+}
+.pv-viewport-host {
+  position: absolute;
+  inset: 0;
+}
+
+.pv-bottombar {
+  display: flex;
+  min-height: 52px;
+  flex: none;
+  align-items: center;
+  gap: var(--pv-space-4);
+  padding: var(--pv-space-2) var(--pv-space-4);
+  border-top: 1px solid var(--pv-color-border);
+  background: var(--pv-color-surface);
+  overflow-x: auto;
+}
+.pv-bottombar:empty {
+  display: none;
+}
+
+/* --- Status displays over the viewport ---------------------------------------------------- */
+
+.pv-status {
+  position: absolute;
+  inset: 0;
+  z-index: var(--pv-z-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--pv-space-6);
+  pointer-events: none;
+}
+.pv-status-card {
+  display: flex;
+  width: min(420px, 100%);
+  flex-direction: column;
+  gap: var(--pv-space-3);
+  padding: var(--pv-space-4) var(--pv-space-5);
+  border: 1px solid var(--pv-color-border);
+  border-radius: var(--pv-radius-lg);
+  background: var(--pv-color-surface);
+  box-shadow: var(--pv-shadow-md);
+}
+.pv-status-card--quiet {
+  width: min(280px, 100%);
+}
+.pv-status-card--interactive {
+  pointer-events: auto;
+}
+.pv-status-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--pv-space-2);
+}
+.pv-status--hint .pv-empty {
+  padding: var(--pv-space-8) var(--pv-space-6);
+  border: 2px dashed var(--pv-color-border-strong);
+  border-radius: var(--pv-radius-lg);
+  background: color-mix(in srgb, var(--pv-color-surface) 70%, transparent);
+}

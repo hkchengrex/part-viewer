@@ -1,0 +1,55 @@
+{
+  "name": "part-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Local web viewer for 3D printed products: one colour per part, size references, assembly playback.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,web \"tsx watch server/index.ts\" \"vite\"",
+    "build": "vite build",
+    "start": "tsx server/index.ts",
+    "open": "tsx scripts/open.ts",
+    "stop": "tsx scripts/stop.ts",
+    "typecheck": "tsc -p tsconfig.web.json --noEmit && tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test --project=static --project=mock --pass-with-no-tests",
+    "e2e:server": "playwright test --project=server --pass-with-no-tests",
+    "test:exporter": "tsx scripts/run-freecad.ts exporter/tests/run_tests.py",
+    "validate-model": "tsx scripts/validate-model.ts",
+    "make-fixtures": "tsx scripts/make-fixtures.ts",
+    "corpus": "tsx scripts/run-freecad.ts exporter/corpus.py",
+    "compare-readers": "tsx scripts/run-freecad.ts exporter/compare_readers.py",
+    "bundle": "tsx scripts/bundle.ts",
+    "verify": "npm run typecheck && npm test && npm run test:exporter && npm run e2e && npm run e2e:server"
+  },
+  "dependencies": {
+    "@fastify/multipart": "^10.1.9",
+    "@fastify/static": "^11.0.0",
+    "ajv": "^8.20.0",
+    "fastify": "^5.12.8",
+    "lucide-react": "^1.86.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.187.0",
+    "three-mesh-bvh": "^0.10.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "jsdom": "^31.0.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
